@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Google PASF Auto-Copy Extractor",
+  "version": "2.0",
+  "description": "Extracts PASF, PAA, and AI Overview from Google Search. Auto-researches keyword lists. Copies data as JSON.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "declarativeNetRequest",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://google.com/*",
+    "https://*.gstatic.com/*",
+    "https://*.googleusercontent.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {"service_worker": "background.js"},
+  "action": {},
+  "content_scripts": [{"matches": ["*://www.google.com/search*", "*://google.com/search*"], "css": ["styles.css"], "js": ["content.js"], "run_at": "document_end"}]
+}
